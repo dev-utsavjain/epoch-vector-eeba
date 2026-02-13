@@ -1,0 +1,323 @@
+{
+  "project_metadata": {
+    "project_name": "Modern Landing Page",
+    "project_type": "landing-page",
+    "description": "A clean, modern landing page with dynamic content capabilities and contact form functionality. Features hero section, features showcase, about information, testimonials, and contact form with backend integration.",
+    "core_purpose": "Provide businesses with a professional online presence that captures leads and showcases services",
+    "target_audience": "Small to medium businesses, startups, and service providers needing a professional web presence",
+    "key_features": ["Hero section with compelling headline", "Dynamic features showcase", "Contact form with backend integration", "Testimonials carousel", "Responsive modern design", "SEO optimized"]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Home",
+        "route": "/",
+        "show_in_nav": true,
+        "nav_order": 1,
+        "purpose": "Main landing page that introduces the business and guides visitors to take action",
+        "sections": ["Hero", "Features", "About", "Testimonials", "Contact", "Footer"],
+        "content_notes": "Hero section with headline, subheadline, and CTA button. Features section with 3-6 feature cards. About section with company story. Testimonials carousel with customer reviews. Contact section with form and business info. All sections use scroll-triggered animations.",
+        "data_needs": ["/api/features", "/api/testimonials", "/api/contact"],
+        "is_protected": false
+      },
+      {
+        "page_name": "Features",
+        "route": "/features",
+        "show_in_nav": true,
+        "nav_order": 2,
+        "purpose": "Detailed showcase of all product/service features",
+        "sections": ["Features Grid", "Feature Details", "CTA"],
+        "content_notes": "Comprehensive grid of all features with icons, titles, and descriptions. Each feature card clickable for more details. Bottom CTA section to encourage sign-up or contact.",
+        "data_needs": ["/api/features"],
+        "is_protected": false
+      },
+      {
+        "page_name": "About",
+        "route": "/about",
+        "show_in_nav": true,
+        "nav_order": 3,
+        "purpose": "Company story, mission, and team information",
+        "sections": ["Company Story", "Mission & Vision", "Team", "Values"],
+        "content_notes": "Company history and background. Mission and vision statements. Team member profiles with photos. Core company values with icons.",
+        "data_needs": ["/api/team"],
+        "is_protected": false
+      },
+      {
+        "page_name": "Contact",
+        "route": "/contact",
+        "show_in_nav": true,
+        "nav_order": 4,
+        "purpose": "Contact form and business contact information",
+        "sections": ["Contact Form", "Business Info", "Map"],
+        "content_notes": "Contact form with name, email, subject, and message fields. Business address, phone, email. Embedded map showing location. Form submission shows success message.",
+        "data_needs": ["/api/contact"],
+        "is_protected": false
+      }
+    ],
+    "navigation": {
+      "type": "header",
+      "position": "sticky",
+      "style": "horizontal",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": ["Get Started"]
+    },
+    "theme": {
+      "design_dna": "GLASSMORPHISM",
+      "color_scheme": "light",
+      "primary_color": "#3B82F6",
+      "secondary_color": "#8B5CF6",
+      "accent_color": "#10B981",
+      "font_family": "Inter",
+      "font_type": "sans",
+      "border_radius": "lg",
+      "shadow_style": "soft",
+      "animation_style": "moderate",
+      "interaction_style": "subtle"
+    },
+    "components": [
+      {
+        "component_name": "HeroSection",
+        "type": "shared",
+        "used_on": ["Home"],
+        "purpose": "Eye-catching hero with headline, subtext, and CTA",
+        "props": ["title", "subtitle", "ctaText", "ctaLink", "backgroundImage"]
+      },
+      {
+        "component_name": "FeatureCard",
+        "type": "shared",
+        "used_on": ["Home", "Features"],
+        "purpose": "Display individual feature with icon, title, and description",
+        "props": ["icon", "title", "description", "link"]
+      },
+      {
+        "component_name": "TestimonialCard",
+        "type": "shared",
+        "used_on": ["Home"],
+        "purpose": "Show customer testimonial with photo and rating",
+        "props": ["name", "role", "company", "content", "rating", "photo"]
+      },
+      {
+        "component_name": "ContactForm",
+        "type": "shared",
+        "used_on": ["Home", "Contact"],
+        "purpose": "Form for visitors to send messages",
+        "props": ["onSubmit", "successMessage"]
+      },
+      {
+        "component_name": "Navigation",
+        "type": "shared",
+        "used_on": ["Home", "Features", "About", "Contact"],
+        "purpose": "Site navigation with logo and menu items",
+        "props": ["items", "logo"]
+      },
+      {
+        "component_name": "Footer",
+        "type": "shared",
+        "used_on": ["Home", "Features", "About", "Contact"],
+        "purpose": "Site footer with links and copyright",
+        "props": ["links", "socialLinks", "copyright"]
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "container",
+      "spacing": "normal",
+      "footer_links": ["Privacy Policy", "Terms of Service", "Support", "Twitter", "LinkedIn", "GitHub"]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/features",
+        "method": "GET",
+        "purpose": "Retrieve all features for display",
+        "request_body": {},
+        "response": {
+          "features": "array",
+          "features[].id": "integer",
+          "features[].title": "string",
+          "features[].description": "string",
+          "features[].icon": "string",
+          "features[].category": "string"
+        },
+        "auth": false,
+        "used_by": ["Home", "Features"]
+      },
+      {
+        "endpoint": "/api/testimonials",
+        "method": "GET",
+        "purpose": "Retrieve customer testimonials",
+        "request_body": {},
+        "response": {
+          "testimonials": "array",
+          "testimonials[].id": "integer",
+          "testimonials[].name": "string",
+          "testimonials[].role": "string",
+          "testimonials[].company": "string",
+          "testimonials[].content": "string",
+          "testimonials[].rating": "integer",
+          "testimonials[].photo_url": "string"
+        },
+        "auth": false,
+        "used_by": ["Home"]
+      },
+      {
+        "endpoint": "/api/team",
+        "method": "GET",
+        "purpose": "Retrieve team member information",
+        "request_body": {},
+        "response": {
+          "team": "array",
+          "team[].id": "integer",
+          "team[].name": "string",
+          "team[].role": "string",
+          "team[].bio": "string",
+          "team[].photo_url": "string",
+          "team[].linkedin": "string"
+        },
+        "auth": false,
+        "used_by": ["About"]
+      },
+      {
+        "endpoint": "/api/contact",
+        "method": "POST",
+        "purpose": "Submit contact form and save inquiry",
+        "request_body": {
+          "name": "string",
+          "email": "string",
+          "subject": "string",
+          "message": "string"
+        },
+        "response": {
+          "success": "boolean",
+          "message": "string",
+          "contact_id": "integer"
+        },
+        "auth": false,
+        "used_by": ["Home", "Contact"]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "Features",
+          "fields": {
+            "id": "SERIAL PRIMARY KEY",
+            "title": "VARCHAR(100) NOT NULL",
+            "description": "TEXT NOT NULL",
+            "icon": "VARCHAR(50)",
+            "category": "VARCHAR(50)",
+            "display_order": "INTEGER DEFAULT 0",
+            "is_active": "BOOLEAN DEFAULT true",
+            "created_at": "TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
+            "updated_at": "TIMESTAMP DEFAULT CURRENT_TIMESTAMP"
+          },
+          "relationships": [],
+          "indexes": ["category", "is_active", "display_order"]
+        },
+        {
+          "model_name": "Testimonials",
+          "fields": {
+            "id": "SERIAL PRIMARY KEY",
+            "name": "VARCHAR(100) NOT NULL",
+            "role": "VARCHAR(100)",
+            "company": "VARCHAR(100)",
+            "content": "TEXT NOT NULL",
+            "rating": "INTEGER CHECK (rating >= 1 AND rating <= 5)",
+            "photo_url": "VARCHAR(255)",
+            "is_featured": "BOOLEAN DEFAULT false",
+            "created_at": "TIMESTAMP DEFAULT CURRENT_TIMESTAMP"
+          },
+          "relationships": [],
+          "indexes": ["is_featured", "rating"]
+        },
+        {
+          "model_name": "Team",
+          "fields": {
+            "id": "SERIAL PRIMARY KEY",
+            "name": "VARCHAR(100) NOT NULL",
+            "role": "VARCHAR(100) NOT NULL",
+            "bio": "TEXT",
+            "photo_url": "VARCHAR(255)",
+            "linkedin": "VARCHAR(255)",
+            "display_order": "INTEGER DEFAULT 0",
+            "is_active": "BOOLEAN DEFAULT true",
+            "created_at": "TIMESTAMP DEFAULT CURRENT_TIMESTAMP"
+          },
+          "relationships": [],
+          "indexes": ["is_active", "display_order"]
+        },
+        {
+          "model_name": "Contacts",
+          "fields": {
+            "id": "SERIAL PRIMARY KEY",
+            "name": "VARCHAR(100) NOT NULL",
+            "email": "VARCHAR(255) NOT NULL",
+            "subject": "VARCHAR(200)",
+            "message": "TEXT NOT NULL",
+            "is_read": "BOOLEAN DEFAULT false",
+            "is_responded": "BOOLEAN DEFAULT false",
+            "created_at": "TIMESTAMP DEFAULT CURRENT_TIMESTAMP"
+          },
+          "relationships": [],
+          "indexes": ["email", "is_read", "created_at"]
+        }
+      ]
+    },
+    "authentication": {
+      "required": false,
+      "type": "none",
+      "providers": [],
+      "protected_apis": []
+    },
+    "external_apis": [
+      {
+        "name": "Email Service",
+        "purpose": "Send confirmation emails for contact form submissions",
+        "required": false
+      }
+    ],
+    "file_storage": {
+      "required": false,
+      "types": [],
+      "max_size": ""
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React",
+      "routing": "react-router-dom",
+      "styling": "Tailwind CSS",
+      "state_management": "React Context",
+      "animation": "Framer Motion",
+      "dependencies": [
+        "react@^18.2.0",
+        "react-dom@^18.2.0",
+        "react-router-dom@^6.15.0",
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge",
+        "react-hook-form",
+        "axios"
+      ]
+    },
+    "backend": {
+      "framework": "Standard Library",
+      "database": "PostgreSQL",
+      "orm": "GORM",
+      "auth": "None",
+      "dependencies": [
+        "github.com/gorilla/mux",
+        "gorm.io/gorm",
+        "gorm.io/driver/postgres",
+        "github.com/joho/godotenv",
+        "github.com/rs/cors"
+      ]
+    }
+  }
+}
